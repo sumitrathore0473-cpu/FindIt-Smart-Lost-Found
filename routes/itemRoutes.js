@@ -10,16 +10,20 @@ const {
   getAllItems,
   getItemById,
   updateItem,
-  deleteItem
+  deleteItem,
+  getMyItems
 } = require("../controllers/itemController");
 
-// Get all items
+// GET ALL ITEMS
 router.get("/", getAllItems);
 
-// Get single item
+// GET LOGGED-IN USER'S ITEMS
+router.get("/my-items", authMiddleware, getMyItems);
+
+// GET SINGLE ITEM
 router.get("/:id", getItemById);
 
-// Create item with optional image
+// CREATE ITEM
 router.post(
   "/",
   authMiddleware,
@@ -27,7 +31,7 @@ router.post(
   createItem
 );
 
-// Update own item with optional image
+// UPDATE OWN ITEM
 router.put(
   "/:id",
   authMiddleware,
@@ -35,7 +39,7 @@ router.put(
   updateItem
 );
 
-// Delete own item
+// DELETE OWN ITEM
 router.delete("/:id", authMiddleware, deleteItem);
 
 module.exports = router;

@@ -52,6 +52,7 @@ const createItem = async (req, res) => {
   }
 };
 
+
 // GET ALL ITEMS WITH SEARCH, FILTER AND PAGINATION
 const getAllItems = async (req, res) => {
   try {
@@ -97,6 +98,7 @@ const getAllItems = async (req, res) => {
 
     // PAGINATION
     const currentPage = Math.max(1, parseInt(page, 10) || 1);
+
     const itemsPerPage = Math.min(
       50,
       Math.max(1, parseInt(limit, 10) || 10)
@@ -134,6 +136,7 @@ const getAllItems = async (req, res) => {
   }
 };
 
+
 // GET SINGLE ITEM
 const getItemById = async (req, res) => {
   try {
@@ -159,6 +162,7 @@ const getItemById = async (req, res) => {
     });
   }
 };
+
 
 // UPDATE OWN ITEM
 const updateItem = async (req, res) => {
@@ -213,6 +217,7 @@ const updateItem = async (req, res) => {
   }
 };
 
+
 // DELETE OWN ITEM
 const deleteItem = async (req, res) => {
   try {
@@ -247,10 +252,35 @@ const deleteItem = async (req, res) => {
   }
 };
 
+
+// GET LOGGED-IN USER'S REPORTED ITEMS
+const getMyItems = async (req, res) => {
+  try {
+    const items = await Item.find({
+      reportedBy: req.user._id
+    }).sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: items.length,
+      items
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message
+    });
+  }
+};
+
+
+// EXPORT ALL FUNCTIONS
 module.exports = {
   createItem,
   getAllItems,
   getItemById,
   updateItem,
-  deleteItem
+  deleteItem,
+  getMyItems
 };

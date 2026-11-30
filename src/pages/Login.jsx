@@ -44,18 +44,20 @@ function Login() {
         throw new Error(result.message || "Login failed");
       }
 
-      const token =
-        result.token || result.data?.token;
+      const token = result.token || result.data?.token;
+      const user = result.user || result.data?.user;
 
-      if (!token) {
-        throw new Error("Login successful, but token was not returned.");
+      if (!token || !user) {
+        throw new Error("User details or token missing.");
       }
 
       localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
 
       setMessage("Login successful!");
-
       navigate("/");
+      window.location.reload();
+
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -106,4 +108,3 @@ function Login() {
 }
 
 export default Login;
-

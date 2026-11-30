@@ -8,6 +8,7 @@ import Register from "./pages/Register";
 import LostItem from "./pages/LostItem";
 import FoundItem from "./pages/FoundItem";
 import Matches from "./pages/Matches";
+import MyItems from "./pages/MyItems";
 
 import "./App.css";
 import "./styles/Home.css";
@@ -24,10 +25,10 @@ function App() {
         <Route path="/report-lost" element={<LostItem />} />
         <Route path="/report-found" element={<FoundItem />} />
         <Route path="/matches" element={<Matches />} />
+        <Route path="/my-items" element={<MyItems />} />
       </Routes>
     </BrowserRouter>
   );
 }
 
 export default App;
-
