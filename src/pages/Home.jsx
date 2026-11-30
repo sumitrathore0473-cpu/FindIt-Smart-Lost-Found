@@ -12,7 +12,7 @@ function Home() {
     const fetchItems = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/items?limit=6"
+          "https://findit-smart-lost-found.onrender.com/api/items?limit=6"
         );
 
         const data = await response.json();
@@ -148,7 +148,7 @@ function Home() {
             <article className="feature-card" key={item._id}>
               {item.image && (
                 <img
-                  src={`http://localhost:5000${item.image}`}
+                  src={`https://findit-smart-lost-found.onrender.com${item.image}`}
                   alt={item.itemName}
                   style={{
                     width: "100%",
@@ -183,3 +183,4 @@ function Home() {
 }
 
 export default Home;
+

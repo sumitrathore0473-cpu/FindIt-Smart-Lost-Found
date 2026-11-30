@@ -13,7 +13,7 @@ function Matches() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/items?type=lost&limit=50")
+    fetch("https://findit-smart-lost-found.onrender.com/api/items?type=lost&limit=50")
       .then((res) => res.json())
       .then((data) => {
         if (data.success) {
@@ -42,7 +42,7 @@ function Matches() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/matches/${item._id}`,
+        `https://findit-smart-lost-found.onrender.com/api/matches/${item._id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -140,3 +140,4 @@ function Matches() {
 }
 
 export default Matches;
+

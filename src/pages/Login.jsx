@@ -28,7 +28,7 @@ function Login() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/login",
+        "https://findit-smart-lost-found.onrender.com/api/auth/login",
         {
           method: "POST",
           headers: {
@@ -106,3 +106,4 @@ function Login() {
 }
 
 export default Login;
+

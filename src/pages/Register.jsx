@@ -29,7 +29,7 @@ function Register() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        "https://findit-smart-lost-found.onrender.com/api/auth/register",
         {
           method: "POST",
           headers: {
@@ -38,6 +38,7 @@ function Register() {
           body: JSON.stringify(formData)
         }
       );
+    
 
       const result = await response.json();
 
@@ -112,3 +113,4 @@ function Register() {
 }
 
 export default Register;
+

@@ -54,7 +54,7 @@ function LostItem() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/items",
+        "https://findit-smart-lost-found.onrender.com/api/items",
         {
           method: "POST",
           headers: {
@@ -175,3 +175,4 @@ function LostItem() {
 }
 
 export default LostItem;
+
